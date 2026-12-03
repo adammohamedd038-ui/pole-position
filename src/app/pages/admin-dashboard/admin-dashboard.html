@@ -1,0 +1,66 @@
+<div class="dashboard">
+
+  <div class="dashboard-header">
+    <div>
+      <h1>Admin Dashboard</h1>
+      <p>Welcome to Pole Position Management System</p>
+    </div>
+    <span class="admin-badge">Administrator</span>
+  </div>
+
+  <!-- Statistics -->
+  <div class="stats-grid">
+
+    <div class="stat-card" *ngFor="let stat of stats">
+      <div class="stat-icon">{{ stat.icon }}</div>
+      <div>
+        <h2>{{ stat.value }}</h2>
+        <p>{{ stat.title }}</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Main Content -->
+  <div class="content-grid">
+
+    <section class="panel">
+      <h2>Recent Races</h2>
+
+      <div class="race-row" *ngFor="let race of recentRaces">
+        <div>
+          <h3>{{ race.name }}</h3>
+          <p>{{ race.date }}</p>
+        </div>
+
+        <span [class.completed]="race.status === 'Completed'"
+              [class.upcoming]="race.status === 'Upcoming'">
+          {{ race.status }}
+        </span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Recent Activities</h2>
+
+      <div class="activity" *ngFor="let activity of activities">
+        <span class="activity-dot"></span>
+        <p>{{ activity }}</p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Management -->
+  <section class="panel management">
+    <h2>Quick Management</h2>
+
+    <div class="management-grid">
+      <a routerLink="/drivers">Manage Drivers</a>
+      <a routerLink="/teams">Manage Teams</a>
+      <a routerLink="/races">Manage Races</a>
+      <a routerLink="/circuits">Manage Circuits</a>
+    </div>
+  </section>
+
+</div>

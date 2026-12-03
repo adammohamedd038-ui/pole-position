@@ -1,0 +1,35 @@
+
+<nav class="navbar">
+  <a class="brand" routerLink="/">
+  <span class="logo-mark">P</span>
+  <span class="brand-name">POLE POSITION</span>
+</a>
+
+  <div class="nav-links">
+    <a routerLink="/" routerLinkActive="active"
+       [routerLinkActiveOptions]="{ exact: true }">
+      Home
+    </a>
+
+    <a routerLink="/drivers" routerLinkActive="active">
+      Drivers
+    </a>
+
+    <a routerLink="/teams" routerLinkActive="active">
+      Teams
+    </a>
+
+    <a routerLink="/races" routerLinkActive="active">
+      Races
+    </a>
+
+    <a routerLink="/circuits" routerLinkActive="active">
+      Circuits
+    </a>
+  </div>
+
+  <div class="nav-actions">
+    <a class="login-link" routerLink="/login">Log In</a>
+    <a class="signup-button" routerLink="/signup">Sign Up</a>
+  </div>
+</nav>
