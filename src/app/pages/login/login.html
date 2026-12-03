@@ -1,0 +1,14 @@
+<form class="auth" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <h1>Login</h1>
+
+  <label for="email">Email</label>
+  <input id="email" type="email" formControlName="email" [attr.aria-invalid]="invalid('email')">
+  @if (invalid('email')) { <p role="alert">Enter a valid email.</p> }
+
+  <label for="password">Password</label>
+  <input id="password" type="password" formControlName="password" [attr.aria-invalid]="invalid('password')">
+  @if (invalid('password')) { <p role="alert">Password is required.</p> }
+
+  <button type="submit">Login</button>
+  <a routerLink="/signup">Create account</a>
+</form>

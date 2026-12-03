@@ -1,0 +1,22 @@
+<form class="auth" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <h1>Sign Up</h1>
+
+  <label for="name">Name</label>
+  <input id="name" formControlName="name">
+  @if (invalid('name')) { <p role="alert">At least 3 characters.</p> }
+
+  <label for="email">Email</label>
+  <input id="email" type="email" formControlName="email">
+  @if (invalid('email')) { <p role="alert">Enter a valid email.</p> }
+
+  <label for="password">Password</label>
+  <input id="password" type="password" formControlName="password">
+  @if (invalid('password')) { <p role="alert">At least 8 characters.</p> }
+
+  <label for="confirm">Confirm Password</label>
+  <input id="confirm" type="password" formControlName="confirm">
+  @if (mismatch) { <p role="alert">Passwords do not match.</p> }
+
+  <button type="submit">Sign Up</button>
+  <a routerLink="/login">I have an account</a>
+</form>

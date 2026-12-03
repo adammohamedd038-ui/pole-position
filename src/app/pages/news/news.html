@@ -1,0 +1,42 @@
+<div class="news">
+  <h1>Latest News</h1>
+  <button type="button" (click)="isAdmin.set(!isAdmin())">
+    View as {{ isAdmin() ? 'User' : 'Admin' }}
+  </button>
+
+  @if (isAdmin()) {
+    <section class="card">
+      <h2>New Post</h2>
+      <label for="image">Image</label>
+      <input #file id="image" type="file" accept="image/*" (change)="pickImage($event)">
+      <label for="caption">Caption</label>
+      <textarea #caption id="caption" rows="3" maxlength="500"></textarea>
+      @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+      <button type="button" (click)="publish(caption, file)">Publish</button>
+    </section>
+  }
+
+  @for (post of posts(); track post.id) {
+    <article class="card">
+      <img [src]="post.image" [alt]="post.caption">
+      <p>{{ post.caption }}</p>
+
+      <button type="button" (click)="toggleLike(post.id)" [attr.aria-pressed]="post.liked">
+        {{ post.liked ? '❤️' : '🤍' }} {{ post.likes }}
+      </button>
+      @if (isAdmin()) {
+        <button type="button" (click)="remove(post.id)">Delete</button>
+      }
+
+      <ul>
+        @for (comment of post.comments; track $index) { <li>{{ comment }}</li> }
+      </ul>
+
+      <input #commentInput aria-label="Write a comment" placeholder="Write a comment..."
+             maxlength="200" (keydown.enter)="addComment(post.id, commentInput)">
+      <button type="button" (click)="addComment(post.id, commentInput)">Comment</button>
+    </article>
+  } @empty {
+    <p>No news yet.</p>
+  }
+</div>

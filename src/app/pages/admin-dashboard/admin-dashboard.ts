@@ -10,8 +10,8 @@ import { RouterLink } from '@angular/router';
 })
 export class AdminDashboard implements OnDestroy {
   stats = [
-    { icon: '🏎️', value: 20, title: 'Drivers' },
-    { icon: '🛠️', value: 10, title: 'Teams' },
+    { icon: '🏎️', value: 22, title: 'Drivers' },
+    { icon: '🛠️', value: 11, title: 'Teams' },
     { icon: '🏁', value: 24, title: 'Races' },
     { icon: '📍', value: 24, title: 'Circuits' },
   ];

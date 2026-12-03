@@ -1,0 +1,28 @@
+<section class="standings">
+  <p>{{ updated }}</p>
+  <div class="grid">
+    <div class="card">
+      <h2>Drivers' Championship (Top 10)</h2>
+      <table>
+        <thead><tr><th scope="col">Pos</th><th scope="col">Driver</th><th scope="col">Team</th><th scope="col">Pts</th></tr></thead>
+        <tbody>
+          @for (d of drivers; track d.name) {
+            <tr><td>{{ $index + 1 }}</td><td>{{ d.name }}</td><td>{{ d.team }}</td><td>{{ d.points }}</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Constructors' Championship</h2>
+      <table>
+        <thead><tr><th scope="col">Pos</th><th scope="col">Team</th><th scope="col">Pts</th></tr></thead>
+        <tbody>
+          @for (t of teams; track t.name) {
+            <tr><td>{{ $index + 1 }}</td><td>{{ t.name }}</td><td>{{ t.points }}</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,8 @@
+:host { display: block; background: #0f0f14; color: #f5f5f5; min-height: 100vh; }
+.news { max-width: 600px; margin: 0 auto; padding: 24px 16px; }
+.card { display: flex; flex-direction: column; gap: 10px; background: #1b1b24; padding: 16px; border-radius: 10px; margin-top: 16px; }
+img { width: 100%; border-radius: 8px; }
+input, textarea { background: #0f0f14; color: #fff; border: 1px solid #555; border-radius: 6px; padding: 10px; }
+button { background: #b80500; color: #fff; border: 0; border-radius: 6px; padding: 10px 16px; cursor: pointer; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.error { color: #ff8a80; }
